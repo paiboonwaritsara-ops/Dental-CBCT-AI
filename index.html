@@ -54,12 +54,12 @@
 
 #three-panel{margin:16px 0;border:1px solid #335477;border-radius:14px;background:#142239;overflow:hidden}
 #three-panel .three-title{padding:12px 16px;font-weight:700;background:#1b304d}
-#three-panel canvas{display:block;width:100%;height:420px;max-height:60dvh;touch-action:none;background:#030914}
+#three-panel canvas{display:block;width:100%;height:auto;aspect-ratio:900/520;max-height:65dvh;touch-action:none;background:#030914}
 #three-panel .three-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px}
 #three-panel button{background:#254b72;color:#fff;border:1px solid #477aa2;border-radius:8px;padding:9px 13px}
 #three-panel input{max-width:170px}
 #three-panel p{padding:0 14px 12px;color:#aec4d8;font-size:13px}
-</style></head><body><header><div><h1>🦷 Dental CBCT AI Cloud</h1><small>Clinic Trial · Viewer v0.1.6</small></div><span class="pill">🔒 Local Viewer · ไม่ส่งไฟล์ขึ้นเซิร์ฟเวอร์</span></header><div class="layout"><aside><h2>ชุดภาพ CT</h2><label class="upload" for="dicom">📂 เลือกไฟล์ DICOM (.dcm)</label><input id="dicom" type="file" accept=".dcm,application/dicom"><div id="status" class="status">รอเลือกไฟล์ CT จากเครื่อง</div><h2>เครื่องมือ</h2><button id="reset">↺ กลับสู่กึ่งกลาง</button><div class="hint">รองรับไฟล์ DICOM แบบหลายเฟรมชนิด Explicit VR Little Endian และข้อมูลภาพ 16-bit ไม่บีบอัดในเวอร์ชันทดลองนี้<br><br>เลื่อนแถบใต้ภาพเพื่อเปลี่ยนชั้นภาพ หรือแตะภาพเพื่อเปลี่ยนตำแหน่งตัด</div></aside><main><div class="toolbar"><label>ความสว่าง/Window Center <input id="wc" type="range" min="-1000" max="5000" value="1000"></label><span id="wct">1000</span><label>ความต่าง/Window Width <input id="ww" type="range" min="100" max="8000" value="4000"></label><span id="wwt">4000</span></div><div class="views" id="views"></div><div class="notice">⚠️ เครื่องมือสาธิตสำหรับการพัฒนาและการเรียนรู้เท่านั้น ไม่ใช่อุปกรณ์วินิจฉัยทางการแพทย์ · ยังไม่มี AI วิเคราะห์หรือภาพ 3D · Panorama เป็นภาพทดลองจากการคลี่แนวโค้ง ไม่ใช่ภาพ OPG ที่ผ่านการตรวจสอบ · ข้อมูลผู้ป่วยอาจฝังอยู่ใน DICOM กรุณาอย่าแชร์ไฟล์ต้นฉบับต่อโดยไม่ลบข้อมูลระบุตัวตน</div></main></div><script>
+</style></head><body><header><div><h1>🦷 Dental CBCT AI Cloud</h1><small>Clinic Trial · Viewer v0.1.7</small></div><span class="pill">🔒 Local Viewer · ไม่ส่งไฟล์ขึ้นเซิร์ฟเวอร์</span></header><div class="layout"><aside><h2>ชุดภาพ CT</h2><label class="upload" for="dicom">📂 เลือกไฟล์ DICOM (.dcm)</label><input id="dicom" type="file" accept=".dcm,application/dicom"><div id="status" class="status">รอเลือกไฟล์ CT จากเครื่อง</div><h2>เครื่องมือ</h2><button id="reset">↺ กลับสู่กึ่งกลาง</button><div class="hint">รองรับไฟล์ DICOM แบบหลายเฟรมชนิด Explicit VR Little Endian และข้อมูลภาพ 16-bit ไม่บีบอัดในเวอร์ชันทดลองนี้<br><br>เลื่อนแถบใต้ภาพเพื่อเปลี่ยนชั้นภาพ หรือแตะภาพเพื่อเปลี่ยนตำแหน่งตัด</div></aside><main><div class="toolbar"><label>ความสว่าง/Window Center <input id="wc" type="range" min="-1000" max="5000" value="1000"></label><span id="wct">1000</span><label>ความต่าง/Window Width <input id="ww" type="range" min="100" max="8000" value="4000"></label><span id="wwt">4000</span></div><div class="views" id="views"></div><div class="notice">⚠️ เครื่องมือสาธิตสำหรับการพัฒนาและการเรียนรู้เท่านั้น ไม่ใช่อุปกรณ์วินิจฉัยทางการแพทย์ · ยังไม่มี AI วิเคราะห์; ภาพ 3D เป็นพื้นผิวทดลอง · Panorama เป็นภาพทดลองจากการคลี่แนวโค้ง ไม่ใช่ภาพ OPG ที่ผ่านการตรวจสอบ · ข้อมูลผู้ป่วยอาจฝังอยู่ใน DICOM กรุณาอย่าแชร์ไฟล์ต้นฉบับต่อโดยไม่ลบข้อมูลระบุตัวตน</div></main></div><script>
 const $=id=>document.getElementById(id);const views=$('views');const axes=[['axial','Axial · แนวขวาง'],['coronal','Coronal · แนวหน้า'],['sagittal','Sagittal · แนวข้าง'],['panorama','Panorama · ภาพคลี่แนวโค้งขากรรไกร']];let voxelSpacing={x:1,y:1,z:1},vol=null,dims={x:0,y:0,z:0},pos={x:0,y:0,z:0};const canvases={},ranges={},counts={};const transforms={};let archPoints=[],archEditing=false;const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 for(const [key,title] of axes){
  const p=document.createElement('section');p.className='panel';p.dataset.view=key;p.innerHTML=`<div class="title"><strong>${title}</strong><span id="count-${key}">ยังไม่มีภาพ</span><div class="view-actions"><button type="button" data-act="reset" title="คืนค่ามุมมอง">↺ รีเซ็ต</button><button type="button" data-act="full" title="เต็มจอ">⛶ เต็มจอ</button></div></div><div class="canvas-wrap"><canvas id="canvas-${key}" width="512" height="512"></canvas></div><div class="controls"><label for="range-${key}">ชั้นภาพ</label><input id="range-${key}" type="range" min="0" max="1" value="0"></div>`;
@@ -167,40 +167,83 @@ window.addEventListener('resize',scheduleViewerRefresh);
 if(window.visualViewport)window.visualViewport.addEventListener('resize',scheduleViewerRefresh);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleViewerRefresh()});
 function drawAll(){if(!vol)return;for(const [key] of axes){if(key==='panorama'){draw(key);continue}const k=key==='axial'?'z':key==='coronal'?'y':'x';ranges[key].max=dims[k]-1;ranges[key].value=pos[k];counts[key].textContent=(pos[k]+1)+' / '+dims[k];draw(key)}$('wct').textContent=$('wc').value;$('wwt').textContent=$('ww').value}
-$('dicom').addEventListener('change',async e=>{threePoints=[];drawThree();const f=e.target.files[0];if(!f)return;$('status').textContent='กำลังอ่านไฟล์ '+(f.size/1048576).toFixed(1)+' MB…';await new Promise(r=>setTimeout(r,40));try{const buf=await f.arrayBuffer();const d=readDicom(buf);vol=d.pixels;dims={x:d.x,y:d.y,z:d.z};voxelSpacing=d.spacing;pos={x:Math.floor(d.x/2),y:Math.floor(d.y/2),z:Math.floor(d.z/2)};$('wc').value=Math.max(-1000,Math.min(5000,d.wc));$('ww').value=Math.max(100,Math.min(8000,d.ww));panoCache=null;archPoints=[];$('arch-count').textContent='0 จุด';setArchMode(false);$('geometry-note').textContent=`คงสัดส่วนภาพจริง · Pixel ${voxelSpacing.x.toFixed(4)} × ${voxelSpacing.y.toFixed(4)} มม. · ชั้นภาพ ${voxelSpacing.z.toFixed(4)} มม. (ยังต้องยืนยันทิศทาง DICOM)`;$('status').textContent=`✅ เปิดสำเร็จ: ${d.x} × ${d.y} × ${d.z} เฟรม\nประมวลผลในเครื่องเท่านั้น`;drawAll();setTimeout(buildPanorama,60)}catch(err){vol=null;$('status').textContent='❌ '+err.message;for(const [key] of axes)draw(key)}});$('reset').onclick=()=>{if(!vol)return;pos={x:Math.floor(dims.x/2),y:Math.floor(dims.y/2),z:Math.floor(dims.z/2)};drawAll()};for(const id of ['wc','ww'])$(id).oninput=drawAll;for(const id of ['arch-depth','arch-width','pano-thick'])$(id).addEventListener('change',()=>{if(vol)buildPanorama()});$('pano-build').onclick=buildPanorama;$('pano-mode').onchange=()=>{if(vol)buildPanorama()};
+$('dicom').addEventListener('change',async e=>{threeBuildToken++;threeFaces=[];drawThree();const f=e.target.files[0];if(!f)return;$('status').textContent='กำลังอ่านไฟล์ '+(f.size/1048576).toFixed(1)+' MB…';await new Promise(r=>setTimeout(r,40));try{const buf=await f.arrayBuffer();const d=readDicom(buf);vol=d.pixels;dims={x:d.x,y:d.y,z:d.z};voxelSpacing=d.spacing;pos={x:Math.floor(d.x/2),y:Math.floor(d.y/2),z:Math.floor(d.z/2)};$('wc').value=Math.max(-1000,Math.min(5000,d.wc));$('ww').value=Math.max(100,Math.min(8000,d.ww));panoCache=null;archPoints=[];$('arch-count').textContent='0 จุด';setArchMode(false);$('geometry-note').textContent=`คงสัดส่วนภาพจริง · Pixel ${voxelSpacing.x.toFixed(4)} × ${voxelSpacing.y.toFixed(4)} มม. · ชั้นภาพ ${voxelSpacing.z.toFixed(4)} มม. (ยังต้องยืนยันทิศทาง DICOM)`;$('status').textContent=`✅ เปิดสำเร็จ: ${d.x} × ${d.y} × ${d.z} เฟรม\nประมวลผลในเครื่องเท่านั้น`;drawAll();setTimeout(buildPanorama,60)}catch(err){vol=null;$('status').textContent='❌ '+err.message;for(const [key] of axes)draw(key)}});$('reset').onclick=()=>{if(!vol)return;pos={x:Math.floor(dims.x/2),y:Math.floor(dims.y/2),z:Math.floor(dims.z/2)};drawAll()};for(const id of ['wc','ww'])$(id).oninput=drawAll;for(const id of ['arch-depth','arch-width','pano-thick'])$(id).addEventListener('change',()=>{if(vol)buildPanorama()});$('pano-build').onclick=buildPanorama;$('pano-mode').onchange=()=>{if(vol)buildPanorama()};
 
-// Experimental local-only 3D threshold point-cloud preview. Not a medical surface reconstruction.
-const threePanel=document.createElement('section');threePanel.id='three-panel';threePanel.innerHTML=`<div class="three-title">🦷 3D CBCT · ภาพตัวอย่างเชิงทดลอง (ไม่ใช้วินิจฉัย)</div><canvas id="three-canvas" width="850" height="420"></canvas><div class="three-controls"><button id="three-build">สร้างตัวอย่าง 3D</button><button id="three-reset">รีเซ็ตมุมมอง</button><label>เกณฑ์ความเข้ม <input id="three-threshold" type="range" min="200" max="4000" step="50" value="1500"></label><span id="three-value">1500</span><span id="three-status">ยังไม่ได้สร้างภาพ</span></div><p>ลากนิ้วเพื่อหมุน · ใช้จุดตัวอย่างจากข้อมูล CBCT ในเครื่อง · ไม่ใช่การแยกกระดูกหรือฟันที่ตรวจสอบทางคลินิกแล้ว · ค่าเกณฑ์เป็นค่าความเข้มของข้อมูลดิบ ไม่ใช่ HU ที่ยืนยันแล้ว</p>`;
+
+// Experimental thresholded voxel surface preview; NOT anatomical segmentation.
+const threePanel=document.createElement('section');threePanel.id='three-panel';
+threePanel.innerHTML=`<div class="three-title">🦷 3D CBCT · พื้นผิวสามมิติทดลอง (ไม่ใช้วินิจฉัย)</div><canvas id="three-canvas" width="900" height="520"></canvas><div class="three-controls"><button id="three-build">สร้างพื้นผิว 3D</button><button id="three-reset">รีเซ็ตมุมมอง</button><button id="three-fit">จัดภาพพอดีกรอบ</button><label>เกณฑ์ความเข้ม <input id="three-threshold" type="range" min="200" max="4000" step="50" value="1500"></label><span id="three-value">1500</span><span id="three-status" role="status">ยังไม่ได้สร้างภาพ</span></div><p>ลากนิ้วหมุน · จีบสองนิ้วเพื่อซูม · สร้างพื้นผิวจากขอบ voxel ตามค่า threshold (ไม่ใช่การแยกกระดูกหรือฟัน) · ค่าความเข้มดิบไม่ใช่ HU ที่ยืนยันแล้ว · ประมวลผลเฉพาะเครื่อง</p>`;
 views.parentElement.appendChild(threePanel);
 const threeCanvas=document.getElementById('three-canvas'),threeCtx=threeCanvas.getContext('2d');
-let threePoints=[],threeYaw=.35,threePitch=-.2,threeScale=1,threeDrag=null;
+let threeFaces=[],threeYaw=.35,threePitch=-.2,threeScale=1,threePointers=new Map(),threeBuildToken=0,threeBusy=false,threeBounds=1;
+const threeStatus=document.getElementById('three-status');
+function threeFit(){threeScale=1;drawThree()}
 function drawThree(){
  const w=threeCanvas.width,h=threeCanvas.height;threeCtx.fillStyle='#030914';threeCtx.fillRect(0,0,w,h);
- if(!threePoints.length){threeCtx.fillStyle='#8ba8c5';threeCtx.font='18px system-ui';threeCtx.fillText('เปิด CT แล้วกดสร้างตัวอย่าง 3D',w/2-155,h/2);return}
+ if(!threeFaces.length){threeCtx.fillStyle='#a5bfd7';threeCtx.font='18px system-ui';threeCtx.fillText('เปิด CT แล้วกดสร้างพื้นผิว 3D',Math.max(12,w/2-155),h/2);return}
  const cy=Math.cos(threeYaw),sy=Math.sin(threeYaw),cp=Math.cos(threePitch),sp=Math.sin(threePitch);
- const projected=threePoints.map(p=>{const x=p[0]*cy-p[2]*sy,z=p[0]*sy+p[2]*cy;return [x*threeScale*160+w/2,(p[1]*cp-z*sp)*threeScale*160+h/2,p[1]*sp+z*cp]});
- projected.sort((a,b)=>a[2]-b[2]);
- for(const p of projected){const shade=Math.max(90,Math.min(220,160+p[2]*65));threeCtx.fillStyle=`rgb(${shade},${shade},${shade})`;threeCtx.fillRect(p[0],p[1],2.2,2.2)}
+ const factor=Math.min(w,h)*.39*threeScale;
+ function proj(v){let x=v[0]*cy-v[2]*sy,z=v[0]*sy+v[2]*cy;return [w/2+x*factor,h/2+(v[1]*cp-z*sp)*factor,v[1]*sp+z*cp]}
+ const faces=threeFaces.map(f=>{const a=proj(f[0]),b=proj(f[1]),c=proj(f[2]),d=proj(f[3]);return {p:[a,b,c,d],depth:(a[2]+b[2]+c[2]+d[2])/4}}).sort((a,b)=>a.depth-b.depth);
+ for(const f of faces){const p=f.p;const ux=p[1][0]-p[0][0],uy=p[1][1]-p[0][1],vx=p[2][0]-p[0][0],vy=p[2][1]-p[0][1];const shade=Math.round(Math.max(80,Math.min(210,150+f.depth*55)));threeCtx.fillStyle=`rgb(${shade},${shade},${shade})`;threeCtx.beginPath();threeCtx.moveTo(p[0][0],p[0][1]);for(let i=1;i<4;i++)threeCtx.lineTo(p[i][0],p[i][1]);threeCtx.closePath();threeCtx.fill()}
 }
-function buildThree(){
- if(!vol){document.getElementById('three-status').textContent='กรุณาเปิดไฟล์ DICOM ก่อน';return}
- const threshold=+document.getElementById('three-threshold').value;document.getElementById('three-value').textContent=threshold;
- document.getElementById('three-status').textContent='กำลังสุ่มข้อมูล…';
- setTimeout(()=>{
- const pts=[],sx=Math.max(2,Math.ceil(dims.x/90)),sy=Math.max(2,Math.ceil(dims.y/90)),sz=Math.max(2,Math.ceil(dims.z/75));
- const wx=dims.x*voxelSpacing.x,wy=dims.y*voxelSpacing.y,wz=dims.z*voxelSpacing.z,scale=Math.max(wx,wy,wz);
- for(let z=0;z<dims.z;z+=sz)for(let y=0;y<dims.y;y+=sy)for(let x=0;x<dims.x;x+=sx){
- const v=vol[(z*dims.y+y)*dims.x+x];if(v>=threshold&&pts.length<18000){pts.push([(x*voxelSpacing.x-wx/2)/scale*2,(wz/2-z*voxelSpacing.z)/scale*2,(y*voxelSpacing.y-wy/2)/scale*2])}
+async function buildThree(){
+ if(!vol){threeStatus.textContent='กรุณาเปิด DICOM ก่อน';return}
+ const token=++threeBuildToken,threshold=+document.getElementById('three-threshold').value;
+ threeStatus.textContent='กำลังสร้างพื้นผิว…';document.getElementById('three-build').disabled=true;
+ await new Promise(r=>setTimeout(r,30));
+ const sx=Math.max(3,Math.ceil(dims.x/75)),sy=Math.max(3,Math.ceil(dims.y/75)),sz=Math.max(3,Math.ceil(dims.z/65));
+ const nx=Math.ceil(dims.x/sx),ny=Math.ceil(dims.y/sy),nz=Math.ceil(dims.z/sz);
+ const mask=new Uint8Array(nx*ny*nz),idx=(x,y,z)=>(z*ny+y)*nx+x;
+ for(let z=0;z<nz;z++){
+  for(let y=0;y<ny;y++)for(let x=0;x<nx;x++){const px=Math.min(dims.x-1,x*sx),py=Math.min(dims.y-1,y*sy),pz=Math.min(dims.z-1,z*sz);mask[idx(x,y,z)]=vol[(pz*dims.y+py)*dims.x+px]>=threshold?1:0}
+  if(z%8===0){if(token!==threeBuildToken)return;await new Promise(r=>setTimeout(r,0))}
  }
- threePoints=pts;document.getElementById('three-status').textContent=`${pts.length.toLocaleString()} จุดตัวอย่าง · ไม่ใช่โมเดลทางการแพทย์`;drawThree();
- },30);
+ const wx=dims.x*voxelSpacing.x,wy=dims.y*voxelSpacing.y,wz=dims.z*voxelSpacing.z,maxExtent=Math.max(wx,wy,wz);
+ const vx=x=>(x*sx*voxelSpacing.x-wx/2)/maxExtent*2;
+ const vy=y=>(wz/2-y*sz*voxelSpacing.z)/maxExtent*2;
+ const vz=z=>(z*sy*voxelSpacing.y-wy/2)/maxExtent*2;
+ // Faces are emitted only at occupied/unoccupied transitions. Limit complexity on tablets.
+ const faces=[],cap=24000;
+ function add(x,y,z,dir){let a=vx(x),b=vx(x+1),c=vy(z),d=vy(z+1),e=vz(y),f=vz(y+1);
+ if(dir===0)faces.push([[b,c,e],[b,c,f],[b,d,f],[b,d,e]]);
+ else if(dir===1)faces.push([[a,c,f],[a,c,e],[a,d,e],[a,d,f]]);
+ else if(dir===2)faces.push([[a,c,e],[b,c,e],[b,c,f],[a,c,f]]);
+ else if(dir===3)faces.push([[a,d,f],[b,d,f],[b,d,e],[a,d,e]]);
+ else if(dir===4)faces.push([[a,c,f],[b,c,f],[b,d,f],[a,d,f]]);
+ else faces.push([[b,c,e],[a,c,e],[a,d,e],[b,d,e]])}
+ let capped=false;
+ outer:for(let z=0;z<nz;z++){
+  for(let y=0;y<ny;y++)for(let x=0;x<nx;x++)if(mask[idx(x,y,z)]){
+   if(x===nx-1||!mask[idx(x+1,y,z)])add(x,y,z,0);
+   if(x===0||!mask[idx(x-1,y,z)])add(x,y,z,1);
+   if(z===0||!mask[idx(x,y,z-1)])add(x,y,z,2);
+   if(z===nz-1||!mask[idx(x,y,z+1)])add(x,y,z,3);
+   if(y===ny-1||!mask[idx(x,y+1,z)])add(x,y,z,4);
+   if(y===0||!mask[idx(x,y-1,z)])add(x,y,z,5);
+   if(faces.length>=cap){capped=true;break outer}
+  }
+  if(z%6===0){if(token!==threeBuildToken)return;await new Promise(r=>setTimeout(r,0))}
+ }
+ if(token!==threeBuildToken)return;
+ threeFaces=faces;threeScale=1;threeStatus.textContent=`${faces.length.toLocaleString()} แผ่นพื้นผิว${capped?' (ถึงขีดจำกัดตัวอย่าง)':''} · ไม่ใช้วินิจฉัย`;
+ document.getElementById('three-build').disabled=false;drawThree();
 }
 document.getElementById('three-build').onclick=buildThree;
 document.getElementById('three-threshold').oninput=e=>document.getElementById('three-value').textContent=e.target.value;
 document.getElementById('three-reset').onclick=()=>{threeYaw=.35;threePitch=-.2;threeScale=1;drawThree()};
-threeCanvas.addEventListener('pointerdown',e=>{threeDrag={x:e.clientX,y:e.clientY};threeCanvas.setPointerCapture(e.pointerId)});
-threeCanvas.addEventListener('pointermove',e=>{if(!threeDrag)return;threeYaw+=(e.clientX-threeDrag.x)*.008;threePitch=Math.max(-1.5,Math.min(1.5,threePitch+(e.clientY-threeDrag.y)*.008));threeDrag={x:e.clientX,y:e.clientY};drawThree()});
-threeCanvas.addEventListener('pointerup',()=>threeDrag=null);threeCanvas.addEventListener('pointercancel',()=>threeDrag=null);
-threeCanvas.addEventListener('wheel',e=>{e.preventDefault();threeScale=Math.max(.4,Math.min(3,threeScale*(e.deltaY<0?1.1:.9)));drawThree()},{passive:false});
+document.getElementById('three-fit').onclick=threeFit;
+threeCanvas.addEventListener('pointerdown',e=>{threePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});threeCanvas.setPointerCapture(e.pointerId)});
+threeCanvas.addEventListener('pointermove',e=>{
+ if(!threePointers.has(e.pointerId))return;
+ const old=threePointers.get(e.pointerId);const dx=e.clientX-old.x,dy=e.clientY-old.y;
+ if(threePointers.size===1){threeYaw+=dx*.008;threePitch=Math.max(-1.5,Math.min(1.5,threePitch+dy*.008))}
+ else{const other=[...threePointers.entries()].find(([id])=>id!==e.pointerId)?.[1];if(other){const before=Math.hypot(old.x-other.x,old.y-other.y),after=Math.hypot(e.clientX-other.x,e.clientY-other.y);if(before>5)threeScale=Math.max(.35,Math.min(4,threeScale*after/before))}}
+ threePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});drawThree();
+});
+const pointerEnd=e=>threePointers.delete(e.pointerId);
+threeCanvas.addEventListener('pointerup',pointerEnd);threeCanvas.addEventListener('pointercancel',pointerEnd);
+threeCanvas.addEventListener('wheel',e=>{e.preventDefault();threeScale=Math.max(.35,Math.min(4,threeScale*(e.deltaY<0?1.1:.9)));drawThree()},{passive:false});
+window.addEventListener('resize',()=>{if(threeFaces.length)drawThree()});
 drawThree();
 </script></body></html>
