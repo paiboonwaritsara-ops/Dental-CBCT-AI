@@ -46,7 +46,7 @@
   .views>.panel.fullscreen{height:100dvh!important;}
   .views>.panel.fullscreen .canvas-wrap{max-height:none!important;}
 }
-</style></head><body><header><div><h1>🦷 Dental CBCT AI Cloud</h1><small>Clinic Trial · Viewer v0.1.4b</small></div><span class="pill">🔒 Local Viewer · ไม่ส่งไฟล์ขึ้นเซิร์ฟเวอร์</span></header><div class="layout"><aside><h2>ชุดภาพ CT</h2><label class="upload" for="dicom">📂 เลือกไฟล์ DICOM (.dcm)</label><input id="dicom" type="file" accept=".dcm,application/dicom"><div id="status" class="status">รอเลือกไฟล์ CT จากเครื่อง</div><h2>เครื่องมือ</h2><button id="reset">↺ กลับสู่กึ่งกลาง</button><div class="hint">รองรับไฟล์ DICOM แบบหลายเฟรมชนิด Explicit VR Little Endian และข้อมูลภาพ 16-bit ไม่บีบอัดในเวอร์ชันทดลองนี้<br><br>เลื่อนแถบใต้ภาพเพื่อเปลี่ยนชั้นภาพ หรือแตะภาพเพื่อเปลี่ยนตำแหน่งตัด</div></aside><main><div class="toolbar"><label>ความสว่าง/Window Center <input id="wc" type="range" min="-1000" max="5000" value="1000"></label><span id="wct">1000</span><label>ความต่าง/Window Width <input id="ww" type="range" min="100" max="8000" value="4000"></label><span id="wwt">4000</span></div><div class="views" id="views"></div><div class="notice">⚠️ เครื่องมือสาธิตสำหรับการพัฒนาและการเรียนรู้เท่านั้น ไม่ใช่อุปกรณ์วินิจฉัยทางการแพทย์ · ยังไม่มี AI วิเคราะห์หรือภาพ 3D · Panorama เป็นภาพทดลองจากการคลี่แนวโค้ง ไม่ใช่ภาพ OPG ที่ผ่านการตรวจสอบ · ข้อมูลผู้ป่วยอาจฝังอยู่ใน DICOM กรุณาอย่าแชร์ไฟล์ต้นฉบับต่อโดยไม่ลบข้อมูลระบุตัวตน</div></main></div><script>
+</style></head><body><header><div><h1>🦷 Dental CBCT AI Cloud</h1><small>Clinic Trial · Viewer v0.1.5</small></div><span class="pill">🔒 Local Viewer · ไม่ส่งไฟล์ขึ้นเซิร์ฟเวอร์</span></header><div class="layout"><aside><h2>ชุดภาพ CT</h2><label class="upload" for="dicom">📂 เลือกไฟล์ DICOM (.dcm)</label><input id="dicom" type="file" accept=".dcm,application/dicom"><div id="status" class="status">รอเลือกไฟล์ CT จากเครื่อง</div><h2>เครื่องมือ</h2><button id="reset">↺ กลับสู่กึ่งกลาง</button><div class="hint">รองรับไฟล์ DICOM แบบหลายเฟรมชนิด Explicit VR Little Endian และข้อมูลภาพ 16-bit ไม่บีบอัดในเวอร์ชันทดลองนี้<br><br>เลื่อนแถบใต้ภาพเพื่อเปลี่ยนชั้นภาพ หรือแตะภาพเพื่อเปลี่ยนตำแหน่งตัด</div></aside><main><div class="toolbar"><label>ความสว่าง/Window Center <input id="wc" type="range" min="-1000" max="5000" value="1000"></label><span id="wct">1000</span><label>ความต่าง/Window Width <input id="ww" type="range" min="100" max="8000" value="4000"></label><span id="wwt">4000</span></div><div class="views" id="views"></div><div class="notice">⚠️ เครื่องมือสาธิตสำหรับการพัฒนาและการเรียนรู้เท่านั้น ไม่ใช่อุปกรณ์วินิจฉัยทางการแพทย์ · ยังไม่มี AI วิเคราะห์หรือภาพ 3D · Panorama เป็นภาพทดลองจากการคลี่แนวโค้ง ไม่ใช่ภาพ OPG ที่ผ่านการตรวจสอบ · ข้อมูลผู้ป่วยอาจฝังอยู่ใน DICOM กรุณาอย่าแชร์ไฟล์ต้นฉบับต่อโดยไม่ลบข้อมูลระบุตัวตน</div></main></div><script>
 const $=id=>document.getElementById(id);const views=$('views');const axes=[['axial','Axial · แนวขวาง'],['coronal','Coronal · แนวหน้า'],['sagittal','Sagittal · แนวข้าง'],['panorama','Panorama · ภาพคลี่แนวโค้งขากรรไกร']];let voxelSpacing={x:1,y:1,z:1},vol=null,dims={x:0,y:0,z:0},pos={x:0,y:0,z:0};const canvases={},ranges={},counts={};const transforms={};let archPoints=[],archEditing=false;const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 for(const [key,title] of axes){
  const p=document.createElement('section');p.className='panel';p.dataset.view=key;p.innerHTML=`<div class="title"><strong>${title}</strong><span id="count-${key}">ยังไม่มีภาพ</span><div class="view-actions"><button type="button" data-act="reset" title="คืนค่ามุมมอง">↺ รีเซ็ต</button><button type="button" data-act="full" title="เต็มจอ">⛶ เต็มจอ</button></div></div><div class="canvas-wrap"><canvas id="canvas-${key}" width="512" height="512"></canvas></div><div class="controls"><label for="range-${key}">ชั้นภาพ</label><input id="range-${key}" type="range" min="0" max="1" value="0"></div>`;
@@ -55,7 +55,7 @@ for(const [key,title] of axes){
  }
  if(key==='panorama'){
   p.querySelector('.controls').remove();
-  p.insertAdjacentHTML('beforeend',`<div class="pano-tools"><label>แนวโค้ง <input id="arch-depth" type="range" min="10" max="90" value="55"><span id="arch-depth-value">55%</span></label><label>ความกว้างโค้ง <input id="arch-width" type="range" min="40" max="95" value="72"><span id="arch-width-value">72%</span></label><label>ความหนา (voxel) <input id="pano-thick" type="range" min="1" max="15" value="5"><span id="pano-thick-value">5</span></label><label>วิธีรวมภาพ <select id="pano-mode"><option value="average">Average</option><option value="mip">MIP</option></select></label><button id="pano-build" type="button" style="width:auto;margin:0">↻ สร้างภาพ Panorama</button></div><div class="pano-note">ภาพคลี่แนวโค้งแบบทดลองจาก CBCT · แตะกำหนดแนวโค้งบน Axial แล้วกดสร้างภาพใหม่ (curved planar reconstruction) ไม่ใช่ภาพ OPG จริง · แนวโค้งต้องปรับด้วยมือและตรวจสอบก่อนใช้อ้างอิง</div>`);
+  p.insertAdjacentHTML('beforeend',`<div class="pano-tools"><label>แนวโค้ง <input id="arch-depth" type="range" min="10" max="90" value="55"><span id="arch-depth-value">55%</span></label><label>ความกว้างโค้ง <input id="arch-width" type="range" min="40" max="95" value="72"><span id="arch-width-value">72%</span></label><label>ความหนา (voxel) <input id="pano-thick" type="range" min="1" max="15" value="5"><span id="pano-thick-value">5</span></label><label>วิธีรวมภาพ <select id="pano-mode"><option value="average">Average</option><option value="mip">MIP</option></select></label><button id="pano-build" type="button" style="width:auto;margin:0">↻ สร้างภาพ Panorama</button></div><div class="pano-note">ภาพคลี่แนวโค้งแบบทดลอง (spline + bilinear) จาก CBCT · แตะกำหนดแนวโค้งบน Axial แล้วกดสร้างภาพใหม่ (curved planar reconstruction) ไม่ใช่ภาพ OPG จริง · แนวโค้งต้องปรับด้วยมือและตรวจสอบก่อนใช้อ้างอิง</div>`);
  }
  if(key==='coronal')p.querySelector('.canvas-wrap').insertAdjacentHTML('afterend','<div class="geometry-note" id="geometry-note">คงสัดส่วนตาม voxel จริง · ภาพอาจสูงตามขอบเขตที่สแกน</div>');
  views.append(p);const canvas=p.querySelector('canvas'),wrap=p.querySelector('.canvas-wrap');canvases[key]=canvas;ranges[key]=key==='panorama'?null:p.querySelector('.controls input');counts[key]=p.querySelector('#count-'+key);
@@ -87,10 +87,34 @@ $('arch-clear').onclick=()=>{archPoints=[];$('arch-count').textContent='0 จุ
 function archPath(n,depth,spread){
  if(archPoints.length<3){const cx=(dims.x-1)/2,front=dims.y*.20,back=dims.y*(.20+depth*.57),radius=dims.x*spread*.49;
  return Array.from({length:n},(_,i)=>{const a=-Math.PI/2+Math.PI*i/(n-1);return {x:cx+radius*Math.sin(a),y:front+(back-front)*(1-Math.cos(a))}})}
- // Centripedal-style resampling by accumulated chord lengths; stable with uneven touch spacing.
- const pts=archPoints,dist=[0];for(let i=1;i<pts.length;i++)dist.push(dist[i-1]+Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y));
- const total=dist.at(-1);if(total<1)return Array(n).fill(pts[0]);
- const result=[];let k=0;for(let i=0;i<n;i++){const t=total*i/(n-1);while(k<dist.length-2&&dist[k+1]<t)k++;const f=(t-dist[k])/Math.max(1e-6,dist[k+1]-dist[k]);result.push({x:pts[k].x+(pts[k+1].x-pts[k].x)*f,y:pts[k].y+(pts[k+1].y-pts[k].y)*f})}return result;
+ // Smooth centripetal Catmull-Rom curve; arc-length resampling reduces uneven stretching.
+ const pts=archPoints, samples=[];
+ const get=(i)=>pts[clamp(i,0,pts.length-1)];
+ for(let seg=0;seg<pts.length-1;seg++){
+  const p0=get(seg-1),p1=get(seg),p2=get(seg+1),p3=get(seg+2);
+  const d=(u,v)=>Math.max(.001,Math.sqrt(Math.hypot(u.x-v.x,u.y-v.y)));
+  const t0=0,t1=d(p0,p1),t2=t1+d(p1,p2),t3=t2+d(p2,p3);
+  const slope=(a,b,c,ta,tb,tc)=>((b-a)/(tb-ta)-(c-a)/(tc-ta)+(c-b)/(tc-tb))*(tc-tb);
+  const mx1=slope(p0.x,p1.x,p2.x,t0,t1,t2),my1=slope(p0.y,p1.y,p2.y,t0,t1,t2);
+  const mx2=slope(p1.x,p2.x,p3.x,t1,t2,t3),my2=slope(p1.y,p2.y,p3.y,t1,t2,t3);
+  const steps=40;
+  for(let k=0;k<steps;k++){const u=k/steps,u2=u*u,u3=u2*u;
+   const h00=2*u3-3*u2+1,h10=u3-2*u2+u,h01=-2*u3+3*u2,h11=u3-u2;
+   samples.push({x:h00*p1.x+h10*mx1+h01*p2.x+h11*mx2,y:h00*p1.y+h10*my1+h01*p2.y+h11*my2});
+  }
+ }
+ samples.push(pts[pts.length-1]);
+ const dist=[0];for(let i=1;i<samples.length;i++)dist.push(dist[i-1]+Math.hypot(samples[i].x-samples[i-1].x,samples[i].y-samples[i-1].y));
+ const total=dist[dist.length-1];if(total<.001)return Array.from({length:n},()=>({...pts[0]}));
+ const result=[];let k=0;for(let i=0;i<n;i++){const t=total*i/(n-1);while(k<dist.length-2&&dist[k+1]<t)k++;
+ const f=(t-dist[k])/Math.max(1e-9,dist[k+1]-dist[k]);result.push({x:samples[k].x+(samples[k+1].x-samples[k].x)*f,y:samples[k].y+(samples[k+1].y-samples[k].y)*f})}
+ return result;
+}
+function sampleBilinear(x,y,z){
+ if(x<0||y<0||x>dims.x-1||y>dims.y-1)return null;
+ const x0=Math.floor(x),y0=Math.floor(y),x1=Math.min(x0+1,dims.x-1),y1=Math.min(y0+1,dims.y-1),fx=x-x0,fy=y-y0,base=z*dims.y*dims.x;
+ const a=vol[base+y0*dims.x+x0],b=vol[base+y0*dims.x+x1],c=vol[base+y1*dims.x+x0],d=vol[base+y1*dims.x+x1];
+ return (a*(1-fx)+b*fx)*(1-fy)+(c*(1-fx)+d*fx)*fy;
 }
 
 function buildPanorama(){if(!vol)return;const depth=+$('arch-depth').value/100,spread=+$('arch-width').value/100,thick=+$('pano-thick').value;
@@ -102,8 +126,9 @@ function buildPanorama(){if(!vol)return;const depth=+$('arch-depth').value/100,s
  const tx=next.x-prev.x,ty=next.y-prev.y,norm=Math.hypot(tx,ty)||1,nx=-ty/norm,ny=tx/norm;
  for(let z=0;z<h;z++){
  let sum=0,count=0,max=-Infinity;
- for(let t=-(thick-1)/2;t<=(thick-1)/2;t+=1){const xx=Math.round(pt.x+nx*t),yy=Math.round(pt.y+ny*t);
- if(xx>=0&&xx<dims.x&&yy>=0&&yy<dims.y){const value=vol[(z*dims.y+yy)*dims.x+xx];sum+=value;max=Math.max(max,value);count++}}
+ for(let q=0;q<thick;q++){const t=q-(thick-1)/2;
+ const value=sampleBilinear(pt.x+nx*t,pt.y+ny*t,z);
+ if(value!==null){sum+=value;max=Math.max(max,value);count++}}
  vals[z*n+i]=count?(mode==='mip'?max:sum/count):0;
  }}
  panoCache={values:vals,w:n,h};draw('panorama');counts.panorama.textContent='ภาพทดลอง · '+n+' × '+h;
@@ -112,7 +137,7 @@ function draw(key){const c=canvases[key],ctx=c.getContext('2d');if(!vol){ctx.cle
  if(key!=='panorama'){const physicalW=w*(key==='sagittal'?voxelSpacing.y:voxelSpacing.x),physicalH=h*(key==='axial'?voxelSpacing.y:voxelSpacing.z);
  c.style.aspectRatio=`${physicalW} / ${physicalH}`;if(key==='coronal'){c.style.width='100%';c.style.height='auto';c.style.maxWidth='100%';c.style.maxHeight='52vh';c.style.objectFit='contain';}}
  const img=ctx.createImageData(w,h),p=vol,center=+$('wc').value,width=+$('ww').value,low=center-width/2,scale=255/width;for(let j=0;j<h;j++)for(let i=0;i<w;i++){const ix=key==='sagittal'?pos.x:i,iy=key==='axial'?j:key==='coronal'?pos.y:i,iz=key==='axial'?pos.z:j;const value=key==='panorama'?(panoCache?panoCache.values[j*w+i]:0):p[(iz*dims.y+iy)*dims.x+ix];const v=Math.max(0,Math.min(255,Math.round((value-low)*scale)));const o=(j*w+i)*4;img.data[o]=img.data[o+1]=img.data[o+2]=v;img.data[o+3]=255}ctx.putImageData(img,0,0);if(key==='panorama')return;
- if(key==='axial'&&archPoints.length){ctx.strokeStyle='#58f1b6';ctx.lineWidth=2;ctx.beginPath();archPoints.forEach((p,i)=>{if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y)});ctx.stroke();archPoints.forEach((p,i)=>{ctx.fillStyle='#58f1b6';ctx.beginPath();ctx.arc(p.x,p.y,4,0,Math.PI*2);ctx.fill();ctx.fillStyle='#061523';ctx.font='9px sans-serif';ctx.fillText(String(i+1),p.x-2,p.y+3)})}
+ if(key==='axial'&&archPoints.length){ctx.strokeStyle='#58f1b6';ctx.lineWidth=2;ctx.beginPath();const guide=archPoints.length>=3?archPath(220,0,0):archPoints;guide.forEach((p,i)=>{if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y)});ctx.stroke();archPoints.forEach((p,i)=>{ctx.fillStyle='#58f1b6';ctx.beginPath();ctx.arc(p.x,p.y,4,0,Math.PI*2);ctx.fill();ctx.fillStyle='#061523';ctx.font='9px sans-serif';ctx.fillText(String(i+1),p.x-2,p.y+3)})}
  const crossX=key==='sagittal'?pos.y:pos.x,crossY=key==='axial'?pos.y:pos.z;ctx.strokeStyle='#43d4f5';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(crossX+.5,0);ctx.lineTo(crossX+.5,h);ctx.stroke();ctx.strokeStyle='#f56e78';ctx.beginPath();ctx.moveTo(0,crossY+.5);ctx.lineTo(w,crossY+.5);ctx.stroke()}
 function drawAll(){if(!vol)return;for(const [key] of axes){if(key==='panorama'){draw(key);continue}const k=key==='axial'?'z':key==='coronal'?'y':'x';ranges[key].max=dims[k]-1;ranges[key].value=pos[k];counts[key].textContent=(pos[k]+1)+' / '+dims[k];draw(key)}$('wct').textContent=$('wc').value;$('wwt').textContent=$('ww').value}
 $('dicom').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;$('status').textContent='กำลังอ่านไฟล์ '+(f.size/1048576).toFixed(1)+' MB…';await new Promise(r=>setTimeout(r,40));try{const buf=await f.arrayBuffer();const d=readDicom(buf);vol=d.pixels;dims={x:d.x,y:d.y,z:d.z};voxelSpacing=d.spacing;pos={x:Math.floor(d.x/2),y:Math.floor(d.y/2),z:Math.floor(d.z/2)};$('wc').value=Math.max(-1000,Math.min(5000,d.wc));$('ww').value=Math.max(100,Math.min(8000,d.ww));panoCache=null;archPoints=[];$('arch-count').textContent='0 จุด';setArchMode(false);$('geometry-note').textContent=`คงสัดส่วนภาพจริง · Pixel ${voxelSpacing.x.toFixed(4)} × ${voxelSpacing.y.toFixed(4)} มม. · ชั้นภาพ ${voxelSpacing.z.toFixed(4)} มม. (ยังต้องยืนยันทิศทาง DICOM)`;$('status').textContent=`✅ เปิดสำเร็จ: ${d.x} × ${d.y} × ${d.z} เฟรม\nประมวลผลในเครื่องเท่านั้น`;drawAll();setTimeout(buildPanorama,60)}catch(err){vol=null;$('status').textContent='❌ '+err.message;for(const [key] of axes)draw(key)}});$('reset').onclick=()=>{if(!vol)return;pos={x:Math.floor(dims.x/2),y:Math.floor(dims.y/2),z:Math.floor(dims.z/2)};drawAll()};for(const id of ['wc','ww'])$(id).oninput=drawAll;for(const id of ['arch-depth','arch-width','pano-thick'])$(id).addEventListener('change',()=>{if(vol)buildPanorama()});$('pano-build').onclick=buildPanorama;$('pano-mode').onchange=()=>{if(vol)buildPanorama()};
